@@ -374,9 +374,16 @@ void VolumeMeter::setPeakMeterType(enum obs_peak_meter_type peakMeterType)
 
 bool VolumeMeter::event(QEvent *event)
 {
+	if (event->type() == QEvent::Polish) {
+		qWarning() << "Qt::WA_OpaquePaintEvent from" << testAttribute(Qt::WA_OpaquePaintEvent);
+	}
 	bool ret = QWidget::event(event);
 	switch (event->type()) {
 	case QEvent::Polish: {
+		// QWidget::event() calls QStyleSheetStyle::polish() which turns off opaque.
+		qWarning() << "to" << testAttribute(Qt::WA_OpaquePaintEvent);
+		// Turn it back on.
+		qWarning() << "Reenabling...";
 		setAttribute(Qt::WA_OpaquePaintEvent, true);
 	}
 	default:
