@@ -217,6 +217,7 @@ public:
 	virtual void wheelEvent(QWheelEvent *event) override;
 
 protected:
+	bool event(QEvent *event) override;
 	void paintEvent(QPaintEvent *event) override;
 	void changeEvent(QEvent *e) override;
 };

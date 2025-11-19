@@ -372,6 +372,19 @@ void VolumeMeter::setPeakMeterType(enum obs_peak_meter_type peakMeterType)
 	}
 }
 
+bool VolumeMeter::event(QEvent *event)
+{
+	bool ret = QWidget::event(event);
+	switch (event->type()) {
+	case QEvent::Polish: {
+		setAttribute(Qt::WA_OpaquePaintEvent, true);
+	}
+	default:
+		break;
+	}
+	return ret;
+}
+
 void VolumeMeter::mousePressEvent(QMouseEvent *event)
 {
 	setFocus(Qt::MouseFocusReason);
