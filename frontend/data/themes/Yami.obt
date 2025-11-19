@@ -1630,7 +1630,7 @@ VolControl #volLabel {
 }
 
 VolumeMeter {
-    background: transparent;
+    background: var(--bg_base);
 }
 
 VolumeMeter {
